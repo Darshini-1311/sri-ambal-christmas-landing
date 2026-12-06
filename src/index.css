@@ -68,8 +68,11 @@ body {
 .float-slow { animation: floaty 6s ease-in-out infinite; }
 @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
 @keyframes scrollcue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes scrollArrow { 0%,100% { transform: translateY(-2px); opacity: .65; } 50% { transform: translateY(3px); opacity: 1; } }
+.scroll-arrow { animation: scrollArrow 1.5s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .float-slow { animation: none; }
+  .scroll-arrow { animation: none; }
   * { scroll-behavior: auto !important; }
 }

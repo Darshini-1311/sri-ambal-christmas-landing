@@ -6,6 +6,7 @@ import StorySection from './StorySection'
 import { FallbackArt } from './ui'
 import { goTo } from '../lib/scroll'
 import { useStore } from '../lib/useStore'
+import { INTRO_SECONDS } from '../three/acts'
 
 /** Fades with the intro clock (T seconds) and with the scroll exit of the hero act. */
 function useHeroFade(ref, tIn, tOut, y = 30) {
@@ -38,10 +39,23 @@ function Fade({ tIn, tOut, y, className, children }) {
 
 export default function CinematicHero() {
   const lost = useStore('lost')
+  const intro = useStore('intro')
+  const heroProgress = useStore('hero')
   const noGL = device.tier === 'none' || lost
+  const scrollCueOpacity = intro >= INTRO_SECONDS ? Math.max(0, 1 - heroProgress / 0.08) : 0
   return (
     <StorySection id="home" act="hero" vh={260}>
       {noGL && <FallbackArt src="/renders/hero.png" alt="Commercial cake box with a Christmas cake" className="translate-y-[26%] md:translate-x-[18%] md:translate-y-0" />}
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-24 z-20 flex justify-center transition-opacity duration-700" style={{ opacity: scrollCueOpacity }}>
+        <div className="flex flex-col items-center gap-2 text-champagne/90">
+          <svg className="h-7 w-5" viewBox="0 0 20 30" fill="none">
+            <rect x="3" y="1.5" width="14" height="23" rx="7" stroke="currentColor" strokeWidth="1.4" />
+            <path className="scroll-arrow" d="M10 12v12m0 0-3-3m3 3 3-3" stroke="#e0b24a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="whitespace-nowrap text-[.58rem] font-semibold tracking-[.22em] text-champagne">SCROLL TO EXPLORE</span>
+        </div>
+      </div>
 
       <div className="absolute inset-x-0 top-0 flex h-full flex-col justify-between px-6 pb-8 pt-24 md:justify-center md:px-14 md:pb-0 md:pt-0">
         <Fade tIn={[9.2, 10.4]} y={40} className="max-w-[40rem]">
